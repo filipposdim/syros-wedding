@@ -24,11 +24,15 @@
       field.textContent = String(values[index]).padStart(2, '0');
     });
     if (remaining === 0) {
-      message.textContent = 'Our wedding day has arrived!';
+      message.textContent = document.documentElement.lang === 'en'
+        ? 'Our wedding day has arrived!'
+        : 'Η ημέρα του γάμου μας έφτασε!';
       return false;
     }
     return true;
   }
+
+  document.addEventListener('wedding:languagechange', update);
 
   if (update()) {
     const timer = setInterval(() => {
