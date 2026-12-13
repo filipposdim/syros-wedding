@@ -1,0 +1,182 @@
+/* Design tokens: edit these to change the whole site's colour palette. */
+:root {
+  --white: #faf9f6;
+  --sand: #e5d6c1;
+  --sea: #729bb7;
+  --aegean: #24577a;
+  --slate: #344452;
+  --line: #d7e0e6;
+  --deep: #173c56;
+  --powder: #dce8f0;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--slate); font-family: var(--sans); line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--aegean); outline-offset: 5px; }
+.site-header { max-width: 1280px; margin: auto; padding: 18px clamp(20px, 5vw, 64px); display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); }
+.monogram { font-family: var(--serif); font-size: 25px; color: var(--aegean); white-space: nowrap; }
+.monogram span { font-style: italic; font-size: .8em; }
+nav { color: var(--deep); display: flex; align-items: center; gap: clamp(14px, 3vw, 35px); font-size: 13px; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.nav-rsvp { border: 1px solid var(--aegean); padding: 7px 17px; }
+.hero { max-width: 1200px; margin: auto; padding: 62px clamp(20px, 5vw, 60px) 25px; text-align: center; }
+.eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--aegean); margin: 0 0 16px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.12; color: var(--aegean); }
+h1 { font-size: clamp(46px, 8.5vw, 104px); margin: 0 0 18px; letter-spacing: -.045em; }
+h1 span { font-size: .72em; font-style: italic; color: var(--sea); }
+.date { font-size: clamp(12px, 1.6vw, 15px); text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+.date span { padding: 0 7px; color: var(--aegean); }
+.date { color: var(--deep); }
+.intro { color: #344452; font-size: 15px; margin: 15px 0 24px; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; min-width: 145px; padding: 11px 22px; border: 1px solid var(--aegean); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; transition: background .2s, color .2s; }
+.primary { background: var(--aegean); color: white; }
+.primary:hover { background: var(--deep); }
+.secondary { color: var(--aegean); }
+.secondary:hover { background: var(--sand); }
+.photo-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 15px; align-items: center; max-width: 980px; margin: 38px auto 18px; }
+.photo { margin: 0; aspect-ratio: 4/3; position: relative; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
+.photo-one { background-color: #729bb7; background-image: url('assets/images/photo-1.jpg'), linear-gradient(155deg,#dce8f0,#729bb7); }
+.photo-two { aspect-ratio: 4/3.5; background-color: #e5d6c1; background-image: url('assets/images/photo-2.jpg'), linear-gradient(155deg,#faf9f6,#bdab94); }
+.photo-three { background-color: #729bb7; background-image: url('assets/images/photo-3.jpg'), linear-gradient(155deg,#dce8f0,#24577a); }
+.photo figcaption { font-size: 10px; letter-spacing: 1px; color: #fff; background: #173c56de; padding: 5px 8px; margin: 10px; }
+.scroll-link { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--aegean); padding: 12px 0; }
+.scroll-link span { display: block; font-size: 20px; }
+.section { padding: 76px 24px; text-align: center; scroll-margin-top: 20px; }
+.section h2 { margin: 0 0 20px; font-size: clamp(32px, 5vw, 48px); }
+.section > p:not(.eyebrow) { max-width: 600px; margin: auto; color: #344452; font-size: 16px; }
+.welcome { background: var(--powder); }
+.placeholder { border-bottom: 1px solid var(--line); padding-block: 42px; }
+footer { background: var(--deep); padding: 26px; text-align: center; color: var(--white); font-family: var(--serif); }
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 10px; padding: 12px 15px; }
+  nav { gap: 15px; font-size: 12px; flex-wrap: wrap; justify-content: center; }
+  .nav-rsvp { padding: 4px 10px; }
+  .hero { padding-top: 42px; }
+  .photo-grid { gap: 7px; margin-top: 28px; }
+  .photo { aspect-ratio: 3/4; }
+  .photo-two { aspect-ratio: 3/4.5; }
+  .photo figcaption { font-size: 8px; padding: 4px; margin: 4px; letter-spacing: 0; }
+  .section { padding-block: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Discover Syros — island recommendations */
+.island-guide { background: var(--powder); }
+.guide-shell { max-width: 1080px; margin: auto; }
+.guide-intro { max-width: 640px; margin: 0 auto 34px; }
+.guide-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #aebfcd; margin: 0 auto 34px; }
+.guide-tabs[hidden], .guide-panel[hidden] { display: none; }
+.guide-tab { appearance: none; font: 600 13px var(--sans); color: var(--deep); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 14px 22px; cursor: pointer; margin-bottom: -1px; }
+.guide-tab[aria-selected="true"] { color: var(--aegean); border-bottom-color: var(--aegean); background: #faf9f67a; }
+.guide-tab:hover { background: #faf9f680; }
+.guide-tab:focus-visible { outline: 2px solid var(--aegean); outline-offset: -3px; }
+.guide-panel + .guide-panel:not([hidden]) { margin-top: 40px; }
+.guide-panel-heading { margin: 0 auto 25px; max-width: 650px; }
+.guide-panel-heading .eyebrow { margin-bottom: 8px; }
+.guide-panel-heading h3 { font: 400 clamp(25px, 4vw, 36px)/1.2 var(--serif); color: var(--deep); margin: 0 0 12px; }
+.guide-panel-heading > p:last-child { margin: 0; }
+.guide-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; text-align: left; }
+.guide-card { min-width: 0; background: var(--white); padding: 23px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.guide-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.guide-number { color: var(--aegean); font: italic 27px var(--serif); }
+.guide-tag { color: var(--deep); font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; line-height: 1.5; }
+.guide-card h4 { color: var(--aegean); font: 400 25px/1.2 var(--serif); margin: 0 0 10px; }
+.guide-card p { margin: 0 0 18px; font-size: 14px; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+.guide-links a, .guide-source a { color: var(--aegean); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.guide-note { margin: 24px auto 0; font-size: 13px; max-width: 680px; }
+.guide-source { margin: 30px auto 0; font-size: 13px; }
+@media (max-width: 850px) { .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .guide-grid { grid-template-columns: 1fr; } .guide-tab { flex: 1 1 30%; padding: 12px 5px; font-size: 12px; } .guide-card { padding: 20px; } }
+
+/* Sticky chapter navigation */
+html {
+  scroll-padding-top: calc(var(--header-height, 84px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  max-width: none;
+  background: var(--white);
+  box-shadow: 0 3px 14px rgb(23 60 86 / 6%);
+}
+.site-header nav a {
+  position: relative;
+}
+.site-header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--aegean);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.site-header nav a.active {
+  color: var(--aegean);
+}
+.site-header nav a.active::after {
+  transform: scaleX(1);
+}
+.site-header nav a.active.nav-rsvp {
+  background: var(--aegean);
+  color: var(--white);
+}
+.section { scroll-margin-top: 0; }
+@media (max-width: 600px) {
+  html { scroll-padding-top: calc(var(--header-height, 125px) + 16px); }
+  .site-header nav { gap: 8px 14px; }
+}
+
+
+/* Wedding countdown, dress code and gifts */
+.wedding-countdown { background: var(--deep); color: var(--white); }
+.wedding-countdown .eyebrow, .wedding-countdown > p:not(.eyebrow) { color: var(--powder); }
+.wedding-countdown h2 { color: var(--white); }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 3vw, 36px); max-width: 650px; margin: 32px auto; }
+.countdown-grid[hidden] { display: none; }
+.countdown-unit { min-width: 0; }
+.countdown-unit span { display: block; font: 400 clamp(30px, 7vw, 65px)/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.countdown-unit small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1.7px; color: var(--powder); margin-top: 12px; }
+.wedding-countdown #countdown-message { font-family: var(--serif); font-style: italic; }
+.dress-code { max-width: 700px; margin: 40px auto 0; padding: 32px clamp(18px, 4vw, 46px); border: 1px solid var(--line); background: var(--white); }
+.occasion-icon { display: block; margin: 0 auto 20px; color: var(--aegean); }
+.attire-icon { width: 145px; height: auto; }
+.gift-icon { width: 48px; height: 48px; }
+.dress-code h3 { font: 400 clamp(28px, 4vw, 38px)/1.2 var(--serif); color: var(--aegean); margin: 0 0 8px; }
+.dress-theme { font: italic 24px/1.3 var(--serif); color: var(--aegean); margin: 0 0 18px; }
+.dress-swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 22px 0 12px; }
+.dress-swatches span { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #173c5620; }
+.dress-swatches span:nth-child(1) { background: var(--aegean); }
+.dress-swatches span:nth-child(2) { background: #91aec4; }
+.dress-swatches span:nth-child(3) { background: #d0dde4; }
+.dress-swatches span:nth-child(4) { background: #c5b39e; }
+.dress-swatches span:nth-child(5) { background: var(--sand); }
+.dress-swatches span:nth-child(6) { background: #b9c1b5; }
+.dress-note { font-size: 12px; margin-bottom: 0; }
+.wedding-gifts { background: var(--white); border-bottom: 1px solid var(--line); }
+.gift-rule { width: 60px; height: 1px; background: #c5b39e; margin: 0 auto 24px; }
+.wedding-gifts > p:not(.eyebrow) { margin: 0 auto 16px; max-width: 560px; }
+.wedding-gifts > p.gift-signoff { margin: 26px auto 0; color: var(--aegean); font: italic 20px/1.4 var(--serif); }
+@media (max-width: 780px) { .site-header nav { gap: 8px 14px; flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 420px) { .countdown-unit small { font-size: 9px; letter-spacing: .8px; } .countdown-grid { gap: 6px; } }
+
+/* Wedding day — ceremony and reception */
+.wedding-details { border-bottom: 1px solid var(--line); }
+.event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; margin: 36px auto 20px; }
+.event-card { display: flex; flex-direction: column; align-items: center; min-width: 0; border: 1px solid var(--line); padding: 32px clamp(18px, 4vw, 36px); background: var(--white); }
+.event-icon { width: 58px; height: 58px; color: var(--aegean); margin-bottom: 22px; }
+.event-card h3 { font: 400 clamp(25px, 3.2vw, 34px)/1.2 var(--serif); color: var(--aegean); margin: 0 0 18px; }
+.event-card .event-venue { font: 400 24px/1.3 var(--serif); color: var(--deep); margin: 0 0 2px; }
+.event-card .event-location { font-size: 13px; margin: 0 0 15px; color: var(--slate); }
+.event-card > p:not([class]) { font-size: 14px; margin: 0 0 22px; }
+.event-card .event-time { color: var(--aegean); font-size: 13px; letter-spacing: .3px; border-top: 1px solid var(--line); width: 100%; padding-top: 16px; margin: auto 0 0; }
+.wedding-details > p.event-note { font-size: 13px; }
+@media (max-width: 600px) { .event-grid { grid-template-columns: 1fr; gap: 14px; } }

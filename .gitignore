@@ -1,0 +1,33 @@
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# Build output
+dist/
+
+# Private wedding information
+private/
+guest-list.csv
+guest-list.xlsx
