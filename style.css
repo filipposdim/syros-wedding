@@ -1,6 +1,7 @@
 /* Design tokens: edit these to change the whole site's colour palette. */
 :root {
-  --white: #faf9f6;
+  --white: #f1eee7; /* Warm stone white */
+  --limestone: #eae5dc;
   --sand: #e5d6c1;
   --sea: #729bb7;
   --aegean: #24577a;
@@ -33,16 +34,16 @@ h1 span { font-size: .72em; font-style: italic; color: var(--sea); }
 .intro { color: #344452; font-size: 15px; margin: 15px 0 24px; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; min-width: 145px; padding: 11px 22px; border: 1px solid var(--aegean); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; transition: background .2s, color .2s; }
-.primary { background: var(--aegean); color: white; }
+.primary { background: var(--aegean); color: var(--white); }
 .primary:hover { background: var(--deep); }
 .secondary { color: var(--aegean); }
 .secondary:hover { background: var(--sand); }
-.photo-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 15px; align-items: center; max-width: 980px; margin: 38px auto 18px; }
-.photo { margin: 0; aspect-ratio: 4/3; position: relative; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
-.photo-one { background-color: #729bb7; background-image: url('assets/images/photo-1.jpg'), linear-gradient(155deg,#dce8f0,#729bb7); }
-.photo-two { aspect-ratio: 4/3.5; background-color: #e5d6c1; background-image: url('assets/images/photo-2.jpg'), linear-gradient(155deg,#faf9f6,#bdab94); }
-.photo-three { background-color: #729bb7; background-image: url('assets/images/photo-3.jpg'), linear-gradient(155deg,#dce8f0,#24577a); }
-.photo figcaption { font-size: 10px; letter-spacing: 1px; color: #fff; background: #173c56de; padding: 5px 8px; margin: 10px; }
+
+
+
+
+
+
 .scroll-link { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--aegean); padding: 12px 0; }
 .scroll-link span { display: block; font-size: 20px; }
 .section { padding: 76px 24px; text-align: center; scroll-margin-top: 20px; }
@@ -56,10 +57,10 @@ footer { background: var(--deep); padding: 26px; text-align: center; color: var(
   nav { gap: 15px; font-size: 12px; flex-wrap: wrap; justify-content: center; }
   .nav-rsvp { padding: 4px 10px; }
   .hero { padding-top: 42px; }
-  .photo-grid { gap: 7px; margin-top: 28px; }
-  .photo { aspect-ratio: 3/4; }
-  .photo-two { aspect-ratio: 3/4.5; }
-  .photo figcaption { font-size: 8px; padding: 4px; margin: 4px; letter-spacing: 0; }
+
+
+
+
   .section { padding-block: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -71,8 +72,8 @@ footer { background: var(--deep); padding: 26px; text-align: center; color: var(
 .guide-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #aebfcd; margin: 0 auto 34px; }
 .guide-tabs[hidden], .guide-panel[hidden] { display: none; }
 .guide-tab { appearance: none; font: 600 13px var(--sans); color: var(--deep); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 14px 22px; cursor: pointer; margin-bottom: -1px; }
-.guide-tab[aria-selected="true"] { color: var(--aegean); border-bottom-color: var(--aegean); background: #faf9f67a; }
-.guide-tab:hover { background: #faf9f680; }
+.guide-tab[aria-selected="true"] { color: var(--aegean); border-bottom-color: var(--aegean); background: #f1eee77a; }
+.guide-tab:hover { background: #f1eee780; }
 .guide-tab:focus-visible { outline: 2px solid var(--aegean); outline-offset: -3px; }
 .guide-panel + .guide-panel:not([hidden]) { margin-top: 40px; }
 .guide-panel-heading { margin: 0 auto 25px; max-width: 650px; }
@@ -182,9 +183,8 @@ html {
 @media (max-width: 600px) { .event-grid { grid-template-columns: 1fr; gap: 14px; } }
 
 /* Greek / English language switch — stays within the sticky header. */
-.language-switch { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 3px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
-.language-switch button { font: 600 12px/1 var(--sans); min-width: 39px; min-height: 34px; padding: 8px; border: 0; border-radius: 2px; color: var(--deep); background: transparent; cursor: pointer; }
-.language-switch button[aria-pressed="true"] { background: var(--aegean); color: white; }
+.language-switch { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; }
+.language-switch button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 7px; border: 0; background: transparent; cursor: pointer; }
 .language-switch button:focus-visible { outline: 2px solid var(--aegean); outline-offset: 3px; }
 .site-header nav { flex: 1 1 auto; justify-content: center; flex-wrap: wrap; gap: 10px clamp(12px, 2vw, 26px); }
 .site-header nav a { white-space: nowrap; }
@@ -202,4 +202,43 @@ html[lang="el"] .countdown-unit small { letter-spacing: .5px; }
   .countdown-unit small { font-size: 9px; }
   html[lang="el"] .countdown-unit small { font-size: 8px; letter-spacing: 0; }
   .hero h1 { font-size: clamp(36px, 10.5vw, 46px); }
+}
+
+/* Flat flags: no frame, fill, border or shadow. Keyboard focus remains visible. */
+.language-switch .language-flag {
+  display: block;
+  width: 27px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: .58;
+  transition: opacity .2s ease;
+}
+.language-switch button[aria-pressed="true"] .language-flag,
+.language-switch button:hover .language-flag,
+.language-switch button:focus-visible .language-flag { opacity: 1; }
+
+/* Aegean landing-page background. Full-bleed, with readable blue text. */
+.hero {
+  max-width: none;
+  background:
+    linear-gradient(180deg, #f1eee7b3 0%, #f1eee7f2 100%),
+    radial-gradient(ellipse at 85% 12%, #a9c7da 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 45%, #e5d6c1 0%, transparent 55%),
+    linear-gradient(145deg, #dce8f0, #f1eee7 75%);
+  background-position: center;
+  background-size: cover;
+}
+.hero-copy { max-width: 1200px; margin-inline: auto; }
+
+/* Warm limestone contrast for the story chapter. */
+#story { background: var(--limestone); }
+
+/* Photo-free invitation layout. */
+.hero { padding-top: clamp(72px, 11vw, 150px); padding-bottom: clamp(40px, 6vw, 76px); }
+.hero-divider { width: 64px; height: 1px; background: var(--sea); opacity: .65; margin: 38px auto 16px; }
+@media (max-width: 600px) {
+  .hero { padding-top: 60px; padding-bottom: 36px; }
+  .hero-divider { margin-top: 28px; }
 }
