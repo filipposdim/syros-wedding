@@ -67,7 +67,7 @@ footer { background: var(--deep); padding: 26px; text-align: center; color: var(
 
 /* Discover Syros — island recommendations */
 .island-guide { background: var(--powder); }
-.guide-shell { max-width: 1080px; margin: auto; }
+.guide-shell { max-width: 700px; margin: auto; }
 .guide-intro { max-width: 640px; margin: 0 auto 34px; }
 .guide-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #aebfcd; margin: 0 auto 34px; }
 .guide-tabs[hidden], .guide-panel[hidden] { display: none; }
@@ -80,7 +80,7 @@ footer { background: var(--deep); padding: 26px; text-align: center; color: var(
 .guide-panel-heading .eyebrow { margin-bottom: 8px; }
 .guide-panel-heading h3 { font: 400 clamp(25px, 4vw, 36px)/1.2 var(--serif); color: var(--deep); margin: 0 0 12px; }
 .guide-panel-heading > p:last-child { margin: 0; }
-.guide-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; text-align: left; }
+.guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: left; }
 .guide-card { min-width: 0; background: var(--white); padding: 23px; border: 1px solid var(--line); display: flex; flex-direction: column; }
 .guide-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .guide-number { color: var(--aegean); font: italic 27px var(--serif); }
@@ -91,8 +91,7 @@ footer { background: var(--deep); padding: 26px; text-align: center; color: var(
 .guide-links a, .guide-source a { color: var(--aegean); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .guide-note { margin: 24px auto 0; font-size: 13px; max-width: 680px; }
 .guide-source { margin: 30px auto 0; font-size: 13px; }
-@media (max-width: 850px) { .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 600px) { .guide-grid { grid-template-columns: 1fr; } .guide-tab { flex: 1 1 30%; padding: 12px 5px; font-size: 12px; } .guide-card { padding: 20px; } }
+@media (max-width: 600px) { .guide-tab { flex: 1 1 30%; padding: 12px 5px; font-size: 12px; } .guide-card { padding: 20px; } }
 
 /* Sticky chapter navigation */
 html {
@@ -153,15 +152,6 @@ html {
 .gift-icon { width: 48px; height: 48px; }
 .dress-code h3 { font: 400 clamp(28px, 4vw, 38px)/1.2 var(--serif); color: var(--aegean); margin: 0 0 8px; }
 .dress-theme { font: italic 24px/1.3 var(--serif); color: var(--aegean); margin: 0 0 18px; }
-.dress-swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 22px 0 12px; }
-.dress-swatches span { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #173c5620; }
-.dress-swatches span:nth-child(1) { background: var(--aegean); }
-.dress-swatches span:nth-child(2) { background: #91aec4; }
-.dress-swatches span:nth-child(3) { background: #d0dde4; }
-.dress-swatches span:nth-child(4) { background: #c5b39e; }
-.dress-swatches span:nth-child(5) { background: var(--sand); }
-.dress-swatches span:nth-child(6) { background: #b9c1b5; }
-.dress-note { font-size: 12px; margin-bottom: 0; }
 .wedding-gifts { background: var(--white); border-bottom: 1px solid var(--line); }
 .gift-rule { width: 60px; height: 1px; background: #c5b39e; margin: 0 auto 24px; }
 .wedding-gifts > p:not(.eyebrow) { margin: 0 auto 16px; max-width: 560px; }
@@ -171,7 +161,7 @@ html {
 
 /* Wedding day — ceremony and reception */
 .wedding-details { border-bottom: 1px solid var(--line); }
-.event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; margin: 36px auto 20px; }
+.event-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 700px; margin: 36px auto 20px; }
 .event-card { display: flex; flex-direction: column; align-items: center; min-width: 0; border: 1px solid var(--line); padding: 32px clamp(18px, 4vw, 36px); background: var(--white); }
 .event-icon { width: 58px; height: 58px; color: var(--aegean); margin-bottom: 22px; }
 .event-card h3 { font: 400 clamp(25px, 3.2vw, 34px)/1.2 var(--serif); color: var(--aegean); margin: 0 0 18px; }
@@ -180,7 +170,7 @@ html {
 .event-card > p:not([class]) { font-size: 14px; margin: 0 0 22px; }
 .event-card .event-time { color: var(--aegean); font-size: 13px; letter-spacing: .3px; border-top: 1px solid var(--line); width: 100%; padding-top: 16px; margin: auto 0 0; }
 .wedding-details > p.event-note { font-size: 13px; }
-@media (max-width: 600px) { .event-grid { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 600px) { .event-grid { gap: 14px; } }
 
 /* Greek / English language switch — stays within the sticky header. */
 .language-switch { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; }

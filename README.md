@@ -30,3 +30,11 @@ Copy the updated files into your existing repository (do not delete .git or pers
 
 The landing page uses a full-width Aegean-blue / stone-white gradient. Stone white (#F1EEE7) replaces the original ivory throughout the theme, while the story chapter uses light limestone (#EAE5DC). The blue section backgrounds remain unchanged. The flags have no visible border or background; the active flag is fully opaque and the inactive one is dimmed. Keyboard focus remains visible.
 
+
+## Single-column layout (V7)
+
+Ceremony, reception and dress code are stacked vertically on all screen sizes. The island guide cards are also stacked within each of the existing three tabs. Content cards share a maximum width of 700px. Navigation, language controls and countdown retain their existing layouts.
+
+## Dress code (V8)
+
+Removed colour swatches and their explanatory note. Summer Chic and the bilingual description placeholder remain.
